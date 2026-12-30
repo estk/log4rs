@@ -36,6 +36,9 @@ where
     match init_config(config) {
         Ok(handle) => {
             if let Some(refresh_rate) = refresh_rate {
+                // Resolve a relative path now, so that the reloader keeps
+                // reading the same file if the working directory changes.
+                let path = std::path::absolute(&path).unwrap_or(path);
                 ConfigReloader::start(
                     path,
                     format,
