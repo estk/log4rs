@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+* Keep reloading a config file given by a relative path after the working directory changes (#297)
+
 ### New
 
 * Allow file appenders and background rotation without `parking_lot` (#264)
